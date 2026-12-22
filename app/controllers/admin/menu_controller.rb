@@ -1,5 +1,4 @@
-class Admin::MenuController < ApplicationController
-  before_action :authenticate_usuario!
+class Admin::MenuController < Admin::BaseController
 
   def index
     # Página de menu principal do admin

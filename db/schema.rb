@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_153935) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_135231) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -86,11 +86,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_153935) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "admin", default: false
+    t.boolean "admin", default: false, null: false
     t.string "nome"
-    t.boolean "ativo"
-    t.index ["email"], name: "index_usuarios_on_email", unique: true
+    t.boolean "ativo", default: false, null: false
+    t.integer "failed_attempts", default: 0, null: false
+    t.string "unlock_token"
+    t.datetime "locked_at"
+    t.index "lower((nome)::text)", name: "index_usuarios_on_lower_nome", unique: true, where: "(nome IS NOT NULL)"
+    t.index ["email"], name: "index_usuarios_on_email", unique: true, where: "((email)::text <> ''::text)"
     t.index ["reset_password_token"], name: "index_usuarios_on_reset_password_token", unique: true
+    t.index ["unlock_token"], name: "index_usuarios_on_unlock_token", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
