@@ -1,6 +1,6 @@
 class Usuario < ApplicationRecord
-  devise :database_authenticatable, :rememberable, :validatable
-
+devise :database_authenticatable, :rememberable, :validatable,
+       :timeoutable, :lockable
   validates :nome, presence: true, uniqueness: { case_sensitive: false }
 
   # Impede utilizadores desativados de fazerem login

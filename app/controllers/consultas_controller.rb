@@ -4,7 +4,7 @@ class ConsultasController < ApplicationController
 
   def index
     if params[:placa].present?
-      @placa = params[:placa].upcase.strip
+      @placa = params[:placa].to_s.upcase.strip
       # A lógica que estava na API passa para aqui:
       @infracoes = Infracao.includes(:edital).where(placa: @placa)
       @busca_realizada = true

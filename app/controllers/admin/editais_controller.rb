@@ -1,6 +1,5 @@
 # app/controllers/admin/editais_controller.rb
-class Admin::EditaisController < ApplicationController
-before_action :authenticate_usuario!
+class Admin::EditaisController < Admin::BaseController
 
   def index
     @editais = Edital.order(created_at: :desc)
